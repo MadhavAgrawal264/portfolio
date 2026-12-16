@@ -25,10 +25,11 @@ npm run preview
 
 All copy, links, skills, projects, and playground sketches live inside `src/data/`:
 
-- `src/data/site.ts` — Name, role line, location, intro paragraph, skills marquee items, About bio/education, email, LinkedIn, and GitHub links.
-- `src/data/projects.ts` — Numbered projects (`01`–`05`), category tags (filter chips & live counts are computed automatically), outcomes, and full case-study sections.
+- `src/data/site.ts` — Name, headline, location, intro summary, categorized skills, education, leadership, achievements, workshops, presentations, email, phone, and GitHub link.
+- `src/data/projects.ts` — Verified projects (`Artisan`, `Techfest Web Projects`, `SkillSetu (SIH26044)`, `Playground`), category tags, outcomes, and full case-study sections.
 - `src/data/playground.ts` — Live creative-code sketches displayed on `/playground`.
-- `public/images/` — Replace `portrait-placeholder.svg` and the project mockup SVGs/images with your real photography and screenshots.
+- `public/Madhav_Agrawal_Resume.pdf` — Place your exported PDF resume here to enable the **Download Resume** button.
+- `public/images/` — Replace `portrait-placeholder.svg` and project visuals with your photography/screenshots.
 
 ## Deploy to GitHub Pages
 

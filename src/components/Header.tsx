@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { SITE } from '../data/site';
 import { usePreferences } from '../context/PreferencesContext';
+import { ResumeButton } from './ResumeButton';
 
 interface HeaderProps {
   onNavigateSection?: (id: string) => void;
@@ -78,10 +79,13 @@ export function Header({ onNavigateSection }: HeaderProps) {
 
   const navItems = [
     { num: '01', label: 'Work', type: 'section' as const, target: 'work' },
-    { num: '02', label: 'About', type: 'section' as const, target: 'about' },
-    { num: '03', label: 'Playground', type: 'route' as const, target: '/playground' },
-    { num: '04', label: 'Contact', type: 'section' as const, target: 'contact' },
+    { num: '02', label: 'Skills', type: 'section' as const, target: 'skills' },
+    { num: '03', label: 'About', type: 'section' as const, target: 'about' },
+    { num: '04', label: 'Credentials', type: 'section' as const, target: 'credentials' },
+    { num: '05', label: 'Playground', type: 'route' as const, target: '/playground' },
+    { num: '06', label: 'Contact', type: 'section' as const, target: 'contact' },
   ];
+  const desktopNavItems = navItems.filter((item) => item.label !== 'Credentials');
 
   return (
     <>
@@ -106,8 +110,8 @@ export function Header({ onNavigateSection }: HeaderProps) {
             aria-label="Primary navigation"
             className="pointer-events-auto hidden md:flex items-center gap-6 lg:gap-7"
           >
-            <div className="header-blend flex items-center gap-6 lg:gap-7">
-              {navItems.map((item) =>
+            <div className="header-blend flex items-center gap-5 lg:gap-7">
+              {desktopNavItems.map((item) =>
                 item.type === 'route' ? (
                   <Link
                     key={item.label}
@@ -361,12 +365,16 @@ export function Header({ onNavigateSection }: HeaderProps) {
               </button>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-start gap-3">
+              <ResumeButton />
               <a
                 href={`mailto:${SITE.contact.email}`}
                 className="pill-btn"
               >
                 Email ↗
+              </a>
+              <a href={SITE.contact.phoneHref} className="pill-btn">
+                Call ↗
               </a>
               {SITE.contact.socials.map((soc) => (
                 <a

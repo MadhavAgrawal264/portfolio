@@ -133,6 +133,22 @@ export function CaseStudyPage() {
             </p>
           )}
 
+          {project.externalLink && (
+            <div className="mt-6">
+              <MagneticButton>
+                <a
+                  href={project.externalLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="pill-btn"
+                >
+                  <span>{project.externalLink.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </MagneticButton>
+            </div>
+          )}
+
           {/* Hero Showcase Visual */}
           <div className="mt-10">
             <WaterRippleImage
@@ -177,6 +193,24 @@ export function CaseStudyPage() {
                     {p}
                   </p>
                 ))}
+
+                {sec.bullets && sec.bullets.length > 0 && (
+                  <ul
+                    className="flex max-w-[62ch] flex-col gap-2.5 text-[15px] sm:text-[16px] leading-[1.6]"
+                    style={{ color: 'var(--ink)' }}
+                  >
+                    {sec.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: 'var(--cs)' }}
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 {sec.calloutTitle && sec.calloutBody && (
                   <aside
@@ -233,7 +267,7 @@ export function CaseStudyPage() {
                 className="inline-flex items-center gap-3 text-2xl sm:text-4xl font-normal uppercase tracking-[-0.02em] transition-transform duration-300 group-hover:translate-x-1"
                 style={{ color: 'var(--ink)' }}
               >
-                <span>{nextProject.title.replace(' [Placeholder]', '')}</span>
+                <span>{nextProject.title}</span>
                 <span aria-hidden="true">→</span>
               </span>
             </Link>

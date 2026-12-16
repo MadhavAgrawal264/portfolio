@@ -2,7 +2,7 @@ import { SITE } from '../data/site';
 
 export function SkillsMarquee() {
   const renderItems = (prefix: string) =>
-    SITE.skills.map((skill, idx) => (
+    SITE.marqueeSkills.map((skill, idx) => (
       <span key={`${prefix}-${skill}-${idx}`} className="inline-flex items-center">
         <span
           className="px-6 sm:px-9 font-normal uppercase tracking-[-0.015em] whitespace-nowrap"
@@ -22,7 +22,7 @@ export function SkillsMarquee() {
 
   return (
     <section
-      aria-label="Capabilities and technical focus"
+      aria-label="Technical skills ticker"
       className="marquee-band relative w-full overflow-hidden border-y"
       style={{
         borderColor: 'var(--line)',

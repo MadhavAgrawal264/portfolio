@@ -103,7 +103,7 @@ export function SelectedWorkSlider() {
                 color: 'var(--ink)',
               }}
             >
-              {activeProject.title.replace(' [Placeholder]', '')}
+              {activeProject.title}
             </h2>
 
             <div
@@ -130,10 +130,23 @@ export function SelectedWorkSlider() {
               )}
             </p>
 
-            <Link to={projectPath} className="editorial-cta mt-1">
-              <span>{activeProject.ctaLabel}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-6 mt-1">
+              <Link to={projectPath} className="editorial-cta">
+                <span>{activeProject.ctaLabel}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              {activeProject.externalLink && (
+                <a
+                  href={activeProject.externalLink.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="editorial-cta"
+                >
+                  <span>{activeProject.externalLink.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Right Column: WebGL Water Ripple Image */}
@@ -161,11 +174,11 @@ export function SelectedWorkSlider() {
           </div>
         </div>
 
-        {/* Bottom 5-Tab Slider List */}
+        {/* Bottom Tab Slider List */}
         <div
           role="tablist"
           aria-label="Featured projects"
-          className="mx-auto grid w-full max-w-[var(--max)] grid-cols-2 sm:grid-cols-5 gap-4 sm:gap-6"
+          className="mx-auto grid w-full max-w-[var(--max)] grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6"
         >
           {PROJECTS.map((project, idx) => {
             const isActive = idx === activeIndex;
@@ -210,7 +223,7 @@ export function SelectedWorkSlider() {
                 >
                   <span>{project.index}</span>
                   <span className="truncate">
-                    {project.title.replace(' [Placeholder]', '')}
+                    {project.title}
                   </span>
                 </span>
               </button>

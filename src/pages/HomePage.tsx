@@ -6,7 +6,9 @@ import { IntroStatement } from '../components/IntroStatement';
 import { SelectedWorkSlider } from '../components/SelectedWorkSlider';
 import { WorkIndex } from '../components/WorkIndex';
 import { SkillsMarquee } from '../components/SkillsMarquee';
+import { SkillsSection } from '../components/SkillsSection';
 import { AboutSection } from '../components/AboutSection';
+import { CredentialsSection } from '../components/CredentialsSection';
 import { ContactFooter } from '../components/ContactFooter';
 import { usePreferences } from '../context/PreferencesContext';
 
@@ -45,7 +47,9 @@ export function HomePage() {
         <SelectedWorkSlider />
         <WorkIndex />
         <SkillsMarquee />
+        <SkillsSection />
         <AboutSection />
+        <CredentialsSection />
         <ContactFooter />
       </main>
     </div>

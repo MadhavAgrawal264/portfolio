@@ -43,7 +43,7 @@ export function SketchCanvas({ id, className = '' }: SketchCanvasProps) {
 
     const phrases = [
       ['ABU ROAD', 'JAIPUR  '],
-      ['ARTISAN ', 'DEVCLASH'],
+      ['ARTISAN ', 'SIH26044'],
       ['STIR THE', 'INK DROP'],
       ['RAJASTHA', 'N INDIA '],
     ];

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="tfBg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19191C" />
+      <stop offset="100%" stop-color="#2D2C33" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#tfBg)" />
+  <circle cx="960" cy="200" r="240" fill="#D4AF63" opacity="0.14" />
+  <circle cx="300" cy="620" r="210" fill="#2B4570" opacity="0.22" />
+
+  <!-- Layered 3D / parallax web concept cards -->
+  <rect x="130" y="130" width="820" height="480" rx="20" fill="#232328" stroke="#E9E9E6" stroke-opacity="0.16" />
+  <rect x="210" y="180" width="840" height="490" rx="20" fill="#E9E9E6" />
+  <rect x="210" y="180" width="840" height="48" rx="20" fill="#DFDFDA" />
+  <text x="248" y="210" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8" fill="#111111">TECHFEST WEB CONCEPTS • 3D &amp; PARALLAX FRONTEND</text>
+
+  <text x="256" y="316" font-family="system-ui, sans-serif" font-size="60" font-weight="600" letter-spacing="-1.5" fill="#111111">INTERACTIVE</text>
+  <text x="256" y="378" font-family="system-ui, sans-serif" font-size="60" font-weight="600" letter-spacing="-1.5" fill="#2B4570">LANDING PAGES</text>
+  <text x="256" y="424" font-family="system-ui, sans-serif" font-size="17" fill="#5C5C56">HTML · CSS · JavaScript • Public repositories on GitHub</text>
+
+  <rect x="256" y="468" width="230" height="150" rx="14" fill="#111111" />
+  <text x="280" y="512" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#D4AF63">PARALLAX STAGE</text>
+  <circle cx="370" cy="566" r="28" stroke="#E9E9E6" stroke-opacity="0.5" stroke-width="2" />
+
+  <rect x="506" y="468" width="230" height="150" rx="14" fill="#FFFFFF" stroke="#111111" stroke-opacity="0.12" />
+  <text x="530" y="512" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#2B4570">3D DEPTH LAYERS</text>
+  <rect x="530" y="544" width="168" height="12" rx="6" fill="#111111" opacity="0.2" />
+  <rect x="530" y="568" width="124" height="12" rx="6" fill="#2B4570" opacity="0.4" />
+
+  <rect x="756" y="468" width="246" height="150" rx="14" fill="#2B4570" />
+  <text x="780" y="512" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#D4AF63">GITHUB REPOS</text>
+  <text x="780" y="562" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF">@MadhavAgrawal264</text>
+</svg>

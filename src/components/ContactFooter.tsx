@@ -4,6 +4,7 @@ import { usePreferences } from '../context/PreferencesContext';
 import { useLocalTime } from '../hooks/useLocalTime';
 import { InkCanvas } from './InkCanvas';
 import { MagneticButton } from './MagneticButton';
+import { ResumeButton } from './ResumeButton';
 
 export function ContactFooter() {
   const { motionEnabled, isTouch } = usePreferences();
@@ -15,7 +16,6 @@ export function ContactFooter() {
     try {
       await navigator.clipboard.writeText(SITE.contact.email);
     } catch {
-      // Fallback for restricted clipboard contexts
       const input = document.createElement('textarea');
       input.value = SITE.contact.email;
       input.style.position = 'fixed';
@@ -116,7 +116,36 @@ export function ContactFooter() {
             </MagneticButton>
           </div>
 
-          {/* LinkedIn & GitHub rows */}
+          {/* Phone row */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-4 border-b py-4 sm:py-5"
+            style={{ borderColor: 'var(--line)' }}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
+              <span
+                className="w-24 text-[12px] font-medium uppercase tracking-[0.12em]"
+                style={{ color: 'var(--muted)' }}
+              >
+                Phone
+              </span>
+              <a
+                href={SITE.contact.phoneHref}
+                className="text-[15px] sm:text-base transition-opacity hover:opacity-70"
+                style={{ color: 'var(--ink)' }}
+              >
+                {SITE.contact.phoneDisplay}
+              </a>
+            </div>
+
+            <MagneticButton>
+              <a href={SITE.contact.phoneHref} className="pill-btn">
+                <span>Call</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </MagneticButton>
+          </div>
+
+          {/* Verified GitHub row */}
           {SITE.contact.socials.map((soc) => (
             <div
               key={soc.label}
@@ -154,6 +183,26 @@ export function ContactFooter() {
               </MagneticButton>
             </div>
           ))}
+
+          {/* Resume Download row */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-4 border-b py-4 sm:py-5"
+            style={{ borderColor: 'var(--line)' }}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
+              <span
+                className="w-24 text-[12px] font-medium uppercase tracking-[0.12em]"
+                style={{ color: 'var(--muted)' }}
+              >
+                Resume
+              </span>
+              <span className="text-[15px] sm:text-base" style={{ color: 'var(--ink)' }}>
+                {SITE.resumeFileName}
+              </span>
+            </div>
+
+            <ResumeButton label="Download" />
+          </div>
         </div>
       </div>
 

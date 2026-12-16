@@ -2,6 +2,7 @@ import { SITE } from '../data/site';
 import { usePreferences } from '../context/PreferencesContext';
 import { DarkroomPortrait } from './DarkroomPortrait';
 import { MagneticButton } from './MagneticButton';
+import { ResumeButton } from './ResumeButton';
 
 export function AboutSection() {
   const { isTouch } = usePreferences();
@@ -53,35 +54,89 @@ export function AboutSection() {
         </p>
       </div>
 
-      {/* 2-Column Bio + Education + Interests + Links */}
+      {/* 2-Column Bio + Internship Objective + Languages + Contact/Resume Actions */}
       <div className="mt-16 sm:mt-24 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6 flex flex-col gap-5">
-          <p
-            className="max-w-[36ch] font-normal leading-[1.5]"
-            style={{ fontSize: 'var(--t-lead)', color: 'var(--ink)' }}
+          {SITE.about.bioParagraphs.slice(0, 2).map((para, idx) => (
+            <p
+              key={idx}
+              className={
+                idx === 0
+                  ? 'max-w-[40ch] font-normal leading-[1.5]'
+                  : 'max-w-[46ch] text-[16px] leading-[1.62]'
+              }
+              style={{
+                fontSize: idx === 0 ? 'var(--t-lead)' : undefined,
+                color: idx === 0 ? 'var(--ink)' : 'var(--text)',
+              }}
+            >
+              {para}
+            </p>
+          ))}
+
+          {/* Internship Objective */}
+          <div
+            className="mt-2 rounded-2xl border-l-2 p-5"
+            style={{
+              borderColor: 'var(--accent)',
+              backgroundColor: 'var(--accent-soft)',
+            }}
           >
-            {SITE.about.bioPrimary}
-          </p>
-          <p
-            className="max-w-[44ch] text-[15px] leading-[1.6]"
-            style={{ color: 'var(--muted)' }}
-          >
-            {SITE.about.bioEducation}
-          </p>
+            <span
+              className="text-[11px] font-semibold uppercase tracking-[0.14em]"
+              style={{ color: 'var(--accent)' }}
+            >
+              Internship Objective
+            </span>
+            <p className="mt-1.5 text-[15px] leading-[1.55]" style={{ color: 'var(--ink)' }}>
+              {SITE.about.internshipObjective}
+            </p>
+          </div>
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8 flex flex-col justify-between gap-8">
-          <p
-            className="max-w-[42ch] text-[16px] leading-[1.62]"
-            style={{ color: 'var(--text)' }}
-          >
-            {SITE.about.bioInterests}
-          </p>
+          <div className="flex flex-col gap-5">
+            {SITE.about.bioParagraphs.slice(2).map((para, idx) => (
+              <p
+                key={idx}
+                className="max-w-[46ch] text-[16px] leading-[1.62]"
+                style={{ color: 'var(--text)' }}
+              >
+                {para}
+              </p>
+            ))}
 
-          <div className="flex flex-wrap gap-3">
+            {/* Languages */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <span
+                className="text-xs font-medium uppercase tracking-[0.12em]"
+                style={{ color: 'var(--muted)' }}
+              >
+                Languages:
+              </span>
+              {SITE.about.languages.map((lang) => (
+                <span
+                  key={lang.name}
+                  className="rounded-full border px-3 py-1 text-xs"
+                  style={{ borderColor: 'var(--line)', color: 'var(--ink)' }}
+                >
+                  {lang.name} — {lang.level}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-start gap-3">
+            <ResumeButton />
             <MagneticButton>
               <a href={`mailto:${SITE.contact.email}`} className="pill-btn">
                 <span>Email</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </MagneticButton>
+            <MagneticButton>
+              <a href={SITE.contact.phoneHref} className="pill-btn">
+                <span>Call</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </MagneticButton>
