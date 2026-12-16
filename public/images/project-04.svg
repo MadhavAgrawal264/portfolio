@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#33264D" />
+      <stop offset="100%" stop-color="#56437A" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg4)" />
+  <rect x="110" y="106" width="1060" height="588" rx="22" fill="#E9E9E6" />
+  <g stroke="#56437A" stroke-opacity="0.22" stroke-width="1.5">
+    <line x1="110" y1="260" x2="1170" y2="260" />
+    <line x1="110" y1="420" x2="1170" y2="420" />
+    <line x1="110" y1="580" x2="1170" y2="580" />
+    <line x1="460" y1="106" x2="460" y2="694" />
+    <line x1="820" y1="106" x2="820" y2="694" />
+  </g>
+  <text x="164" y="182" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1.8" fill="#56437A">PROJECT 04 • PLACEHOLDER</text>
+  <text x="164" y="356" font-family="system-ui, sans-serif" font-size="44" font-weight="600" fill="#111111">Project Four Showcase</text>
+  <text x="164" y="400" font-family="system-ui, sans-serif" font-size="18" fill="#5C5C56">Update title, media &amp; case study in src/data/projects.ts</text>
+</svg>

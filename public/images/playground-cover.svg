@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" fill="none">
+  <rect width="1280" height="800" fill="#141416" />
+  <circle cx="640" cy="400" r="240" stroke="#E9E9E6" stroke-opacity="0.16" stroke-width="1.5" />
+  <circle cx="640" cy="400" r="180" stroke="#D4AF63" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 10" />
+  <circle cx="640" cy="400" r="115" stroke="#E9E9E6" stroke-opacity="0.28" stroke-width="1.5" />
+  <circle cx="640" cy="400" r="34" fill="#D4AF63" opacity="0.85" />
+  <path d="M180 540 C360 320, 520 620, 740 340 C900 140, 1020 460, 1140 280" stroke="#E9E9E6" stroke-opacity="0.45" stroke-width="3" fill="none" />
+  <text x="88" y="102" font-family="system-ui, sans-serif" font-size="14" font-weight="600" letter-spacing="2.2" fill="#D4AF63">05 • LIVE CREATIVE-CODE PLAYGROUND</text>
+  <text x="88" y="718" font-family="system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.5" fill="#E9E9E6">SHADERS • CANVAS 2D • KINETIC TYPE • PHYSICS</text>
+</svg>

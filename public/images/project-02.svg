@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#223D36" />
+      <stop offset="100%" stop-color="#3D6B5E" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg2)" />
+  <rect x="110" y="106" width="1060" height="588" rx="22" fill="#E9E9E6" />
+  <rect x="148" y="150" width="280" height="500" rx="14" fill="#DFDFDA" />
+  <rect x="462" y="150" width="668" height="236" rx="14" fill="#FFFFFF" />
+  <rect x="462" y="414" width="320" height="236" rx="14" fill="#FFFFFF" />
+  <rect x="810" y="414" width="320" height="236" rx="14" fill="#111111" />
+  <text x="176" y="200" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8" fill="#3D6B5E">PROJECT 02 • PLACEHOLDER</text>
+  <text x="498" y="220" font-family="system-ui, sans-serif" font-size="32" font-weight="600" fill="#111111">Replace With Project 02 Mockup</text>
+  <text x="498" y="256" font-family="system-ui, sans-serif" font-size="16" fill="#5C5C56">Editable in src/data/projects.ts &amp; public/images/project-02.svg</text>
+  <rect x="498" y="294" width="420" height="14" rx="7" fill="#3D6B5E" opacity="0.25" />
+  <rect x="498" y="324" width="310" height="14" rx="7" fill="#111111" opacity="0.14" />
+  <text x="844" y="468" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.6" fill="#D4AF63">VERIFIED IMPACT</text>
+  <text x="844" y="544" font-family="system-ui, sans-serif" font-size="52" font-weight="600" fill="#E9E9E6">[METRIC]</text>
+</svg>
