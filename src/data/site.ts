@@ -123,9 +123,8 @@ export const SITE = {
     eyebrow: 'About',
     headlineTop: "HI, I'M",
     headlineBottom: 'MADHAV.',
-    portraitSrc: assetUrl('images/portrait-placeholder.svg'),
-    portraitAlt:
-      'Monochrome darkroom portrait placeholder for Madhav Agrawal — replace public/images/portrait-placeholder.svg with personal photograph',
+    portraitSrc: assetUrl('images/madhav-portrait.jpg'),
+    portraitAlt: 'Portrait of Madhav Agrawal',
     portraitCaptionDesktop: 'Stir the tray. It develops again.',
     portraitCaptionTouch: 'Tap to drop ink. Watch it develop.',
     bioParagraphs: [

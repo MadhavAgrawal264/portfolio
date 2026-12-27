@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { SITE } from '../data/site';
 import { usePreferences } from '../context/PreferencesContext';
 import { DarkroomPortrait } from './DarkroomPortrait';
@@ -5,7 +6,18 @@ import { MagneticButton } from './MagneticButton';
 import { ResumeButton } from './ResumeButton';
 
 export function AboutSection() {
-  const { isTouch } = usePreferences();
+  const { isTouch, motionEnabled } = usePreferences();
+  const [depth, setDepth] = useState({ x: 0, y: 0 });
+
+  const handleStageMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!motionEnabled || isTouch) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    setDepth({ x: nx, y: ny });
+  };
+
+  const resetDepth = () => setDepth({ x: 0, y: 0 });
 
   return (
     <section
@@ -19,26 +31,37 @@ export function AboutSection() {
         <span className="eyebrow">{SITE.about.eyebrow}</span>
       </div>
 
-      {/* Portrait + Overlapping Mix-Blend Difference Typography */}
-      <div className="relative mx-auto flex flex-col items-center">
-        <div className="relative flex w-full items-center justify-center py-6 sm:py-10">
-          {/* Centered Darkroom Tray Portrait */}
-          <div className="relative w-[clamp(240px,34vw,430px)] aspect-[76/92]">
+      {/* Portrait + Overlapping Multi-Plane Mix-Blend Difference Typography */}
+      <div
+        onPointerMove={handleStageMove}
+        onPointerLeave={resetDepth}
+        className="relative mx-auto flex flex-col items-center"
+      >
+        <div className="relative flex w-full items-center justify-center py-4 sm:py-8">
+          {/* Centered Blended Portrait (mid-depth plane) */}
+          <div className="relative w-[clamp(260px,36vw,460px)] aspect-[76/92]">
             <DarkroomPortrait
               src={SITE.about.portraitSrc}
               alt={SITE.about.portraitAlt}
+              parallaxOffset={{
+                x: depth.x * -14,
+                y: depth.y * -10,
+              }}
               className="h-full w-full"
             />
           </div>
 
-          {/* Overlapping Huge Display Title */}
+          {/* Overlapping Huge Display Title (foreground plane with difference blend) */}
           <h2
             aria-label="Hi, I'm Madhav."
-            className="pointer-events-none absolute inset-0 flex flex-col justify-between select-none font-normal uppercase leading-[0.86] tracking-[-0.02em]"
+            className="pointer-events-none absolute inset-0 flex flex-col justify-between select-none font-normal uppercase leading-[0.86] tracking-[-0.02em] transition-transform duration-300 ease-out"
             style={{
               fontSize: 'clamp(52px, 11.5vw, 196px)',
               color: '#ffffff',
               mixBlendMode: 'difference',
+              transform: motionEnabled
+                ? `translate3d(${(depth.x * 16).toFixed(1)}px, ${(depth.y * 12).toFixed(1)}px, 0)`
+                : undefined,
             }}
           >
             <span className="self-start">{SITE.about.headlineTop}</span>
