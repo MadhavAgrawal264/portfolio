@@ -155,7 +155,7 @@ export function SelectedWorkSlider() {
               src={activeProject.image}
               alt={activeProject.imageAlt}
               onStir={() => setCaptionFaded(true)}
-              className="aspect-[16/10] w-full shadow-sm"
+              className="aspect-[16/9] w-full shadow-sm"
             />
             <div className="flex items-center justify-end">
               <span

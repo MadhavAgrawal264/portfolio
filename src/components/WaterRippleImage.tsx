@@ -23,6 +23,7 @@ const FRAG_SRC = `
   uniform sampler2D uTex;
   uniform float uTime;
   uniform vec2 uRes;
+  uniform vec2 uImgRes;
   uniform vec4 uWaves[6];
   uniform float uDissolve;
   varying vec2 vUv;
@@ -40,6 +41,18 @@ const FRAG_SRC = `
       mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
       u.y
     );
+  }
+
+  vec2 coverUv(vec2 uv, vec2 boxRes, vec2 texRes) {
+    float boxAspect = boxRes.x / max(1.0, boxRes.y);
+    float texAspect = texRes.x / max(1.0, texRes.y);
+    vec2 scale = vec2(1.0);
+    if (texAspect > boxAspect) {
+      scale.x = boxAspect / texAspect;
+    } else {
+      scale.y = texAspect / boxAspect;
+    }
+    return (uv - 0.5) * scale + 0.5;
   }
 
   void main() {
@@ -65,7 +78,8 @@ const FRAG_SRC = `
 
     // Subtle organic ink-cloud dissolve during slide switches
     float n = noise(uv * 5.5 + vec2(uTime * 0.25)) * 0.65 + noise(uv * 11.0) * 0.35;
-    vec2 sampleUv = clamp(uv + totalOffset + vec2(uDissolve * (n - 0.5) * 0.05), 0.0, 1.0);
+    vec2 baseUv = coverUv(uv, uRes, uImgRes);
+    vec2 sampleUv = clamp(baseUv + totalOffset + vec2(uDissolve * (n - 0.5) * 0.05), 0.0, 1.0);
     vec4 color = texture2D(uTex, sampleUv);
     color.rgb *= 1.0 - uDissolve * 0.14;
     gl_FragColor = color;
@@ -159,11 +173,15 @@ export function WaterRippleImage({
 
     let disposed = false;
     let texLoaded = false;
+    let imgW = 1600;
+    let imgH = 900;
 
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       if (disposed) return;
+      imgW = img.naturalWidth || 1600;
+      imgH = img.naturalHeight || 900;
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       texLoaded = true;
@@ -173,6 +191,7 @@ export function WaterRippleImage({
 
     const uTime = gl.getUniformLocation(prog, 'uTime');
     const uRes = gl.getUniformLocation(prog, 'uRes');
+    const uImgRes = gl.getUniformLocation(prog, 'uImgRes');
     const uWaves = gl.getUniformLocation(prog, 'uWaves');
     const uDissolve = gl.getUniformLocation(prog, 'uDissolve');
 
@@ -210,6 +229,7 @@ export function WaterRippleImage({
         resize();
         gl.uniform1f(uTime, timeRef.current);
         gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform2f(uImgRes, imgW, imgH);
         gl.uniform4fv(uWaves, wavesRef.current);
         gl.uniform1f(uDissolve, dissolveRef.current);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -270,12 +290,12 @@ export function WaterRippleImage({
       onPointerMove={handlePointerMove}
       onPointerDown={handlePointerDown}
       data-cursor="expand"
-      className={`relative overflow-hidden rounded-xl bg-[var(--bg-2)] ${className}`}
+      className={`relative overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg-2)] ${className}`}
     >
       <img
         src={src}
         alt={alt}
-        className={`h-full w-full object-cover transition-opacity duration-300 ${
+        className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
           motionEnabled && webglReady ? 'opacity-0' : 'opacity-100'
         }`}
         loading="lazy"

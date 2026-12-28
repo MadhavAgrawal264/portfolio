@@ -2,6 +2,13 @@ import { assetUrl } from '../utils/assetUrl';
 
 export type ProjectCategory = 'Web Development' | 'AI-Assisted' | 'Hackathon & UI/UX';
 
+export interface ProjectGalleryItem {
+  title: string;
+  subtitle: string;
+  image: string;
+  alt: string;
+}
+
 export interface CaseStudySection {
   id: string;
   label: string;
@@ -27,6 +34,7 @@ export interface ProjectItem {
   sliderSummaryParts: { text: string; bold?: boolean }[];
   image: string;
   imageAlt: string;
+  gallery?: ProjectGalleryItem[];
   accentColor: string;
   accentSoft: string;
   externalLink?: { label: string; href: string };
@@ -64,11 +72,15 @@ export const PROJECTS: ProjectItem[] = [
       { text: 'iStart Rajasthan District-Level Winner', bold: true },
       { text: '.' },
     ],
-    image: assetUrl('images/artisan-cover.svg'),
+    image: assetUrl('images/artisan-real.jpg'),
     imageAlt:
-      'Artisan digital marketplace prototype showing artisan dashboard, image upload flow, and buyer browsing',
+      'Artisan live marketplace screenshot showing Explore Crafts navigation, Login, Sign Up, and headline Artisan Reimagined',
     accentColor: '#2B4570',
     accentSoft: 'rgba(43, 69, 112, 0.11)',
+    externalLink: {
+      label: 'Live Demo',
+      href: 'https://madhavagrawal264.github.io/Istart_Artisan/',
+    },
     ctaLabel: 'View case study',
     caseStudy: {
       lead: 'Artisan is a digital marketplace concept focused on helping genuine artisans present and sell their handmade products directly to customers, deployed as a working web prototype on GitHub Pages.',
@@ -104,7 +116,7 @@ export const PROJECTS: ProjectItem[] = [
           label: '03 AI-Assisted Build & Ownership',
           heading: 'Combining HTML, CSS, JavaScript, Supabase, and Gemini API.',
           paragraphs: [
-            'Built with HTML, CSS, and JavaScript alongside Supabase and Gemini API integrated into the project workflow, then deployed via GitHub Pages.',
+            'Built with HTML, CSS, and JavaScript alongside Supabase and Gemini API integrated into the project workflow, then deployed via GitHub Pages at madhavagrawal264.github.io/Istart_Artisan/.',
             'I used AI coding tools to generate and iterate on code while personally handling feature planning, prompt engineering, generated-code review, testing, debugging, and refinements.',
           ],
         },
@@ -127,47 +139,67 @@ export const PROJECTS: ProjectItem[] = [
     index: '02',
     slug: 'techfest-web-projects',
     title: 'Techfest Web Projects',
-    subtitle: 'Interactive AI-Assisted Frontend Concepts',
+    subtitle: '3 Interactive Frontend Concepts',
     role: 'Visual Direction & Frontend Builder',
-    status: 'Public Repos',
+    status: '3 Concepts • Public Repos',
     year: '2026',
-    teamOrContext: 'Independent AI-Assisted Projects',
+    teamOrContext: 'IIT Techfest · Cyborg · 3D Cyber Metropolis',
     categories: ['Web Development', 'AI-Assisted'],
     primaryTag: 'AI-Assisted',
     outcomeParts: [
-      { text: 'Multiple ' },
-      { text: '3D & parallax-style landing pages', bold: true },
-      { text: ' maintained in public GitHub repositories' },
+      { text: 'Three concepts: ' },
+      { text: 'IIT Techfest, Cyborg & 3D Metropolis', bold: true },
+      { text: ' maintained on GitHub' },
     ],
     sliderSummaryParts: [
       {
-        text: 'Developed multiple Techfest-related website concepts and interactive frontend experiences including ',
+        text: 'Built three Techfest-themed interactive frontend concepts — ',
       },
-      { text: '3D and parallax-style web concepts', bold: true },
-      { text: '.' },
+      { text: 'IIT Techfest, Cyborg (Human+), and 3D Cyber Metropolis', bold: true },
+      { text: ' — maintained in public GitHub repositories.' },
     ],
-    image: assetUrl('images/techfest-cover.svg'),
+    image: assetUrl('images/techfest-iitb.jpg'),
     imageAlt:
-      'Techfest web concepts preview showing interactive landing pages and layered 3D parallax layout',
+      'Techfest IIT Bombay 2026 concept landing page screenshot reading Where The Future Takes Form',
+    gallery: [
+      {
+        title: '01 • Techfest IIT Bombay Concept',
+        subtitle: 'Atmospheric festival landing page with warm gold particle field and event registration flows.',
+        image: assetUrl('images/techfest-iitb.jpg'),
+        alt: 'Techfest IIT Bombay 2026 website screenshot showing Where The Future Takes Form hero',
+      },
+      {
+        title: '02 • Cyborg Website (Human+)',
+        subtitle: 'High-contrast cybernetic interface concept with system telemetry cards and sharp neon accents.',
+        image: assetUrl('images/techfest-cyborg.jpg'),
+        alt: 'Cyborg Human+ website screenshot showing robotic visual and cybernetic core card',
+      },
+      {
+        title: '03 • Techfest 3D Cyber Metropolis',
+        subtitle: 'Interactive 3D cyberpunk festival experience featuring sector warp stations and exhibition booths.',
+        image: assetUrl('images/techfest-3d.jpg'),
+        alt: 'Techfest Cyber Metropolis 3D interactive web concept screenshot',
+      },
+    ],
     accentColor: '#19191C',
     accentSoft: 'rgba(17, 17, 17, 0.08)',
     externalLink: {
       label: 'GitHub Repositories',
       href: 'https://github.com/MadhavAgrawal264',
     },
-    ctaLabel: 'View case study',
+    ctaLabel: 'View 3 concepts',
     caseStudy: {
-      lead: 'Developed multiple Techfest-related website concepts and interactive frontend experiences, including landing pages and 3D/parallax-style web concepts maintained in public GitHub repositories.',
-      stack: ['HTML', 'CSS', 'JavaScript', 'AI-Assisted Coding', 'GitHub'],
+      lead: 'Developed three distinct Techfest-related website concepts and interactive frontend experiences — the IIT Techfest concept, the Cyborg (Human+) site, and the 3D Cyber Metropolis concept — maintained in public GitHub repositories.',
+      stack: ['HTML', 'CSS', 'JavaScript', '3D & Parallax Concepts', 'AI-Assisted Coding'],
       privacyOrStatusNote:
-        'Independent frontend explorations showcasing visual direction, prompt customization, testing, and iteration.',
+        'Three independent frontend prototypes showcasing visual direction, prompt refinement, customization, testing, and iteration.',
       sections: [
         {
           id: 'scope',
-          label: '01 Concept Scope',
-          heading: 'Exploring expressive landing pages and layered spatial depth.',
+          label: '01 Three Distinct Concepts',
+          heading: 'Exploring landing pages, cybernetic aesthetics, and 3D spatial navigation.',
           paragraphs: [
-            'Built a series of Techfest-inspired frontend prototypes experimenting with interactive layouts, parallax motion cues, and festival landing-page visual direction.',
+            'Across three standalone web builds, I explored contrasting visual languages: an editorial gold-particle Techfest IIT Bombay landing page, a futuristic Cyborg ("The Future Is Human+") interface, and an interactive 3D Cyber Metropolis city with sector warp stations.',
           ],
         },
         {
@@ -178,7 +210,7 @@ export const PROJECTS: ProjectItem[] = [
             'Used AI tools for coding assistance while retaining ownership over visual direction, structure, testing, and repository maintenance.',
           ],
           bullets: [
-            'Visual direction and frontend layout planning.',
+            'Visual direction and frontend layout planning across all three concepts.',
             'AI-assisted code generation paired with prompt refinement and customization.',
             'Implementation, browser testing, debugging, and iterative polish.',
             'Maintained publicly on GitHub at github.com/MadhavAgrawal264.',
@@ -210,17 +242,21 @@ export const PROJECTS: ProjectItem[] = [
       { text: 'university level in SIH 2026', bold: true },
       { text: '.' },
     ],
-    image: assetUrl('images/skillsetu-cover.svg'),
+    image: assetUrl('images/skillsetu-real.jpg'),
     imageAlt:
-      'SkillSetu SIH26044 architecture overview showing Ayurveda skill assessment, competency gaps, and opportunity matching',
+      'SkillSetu live web platform screenshot reading Build the skills, Prove your readiness, Find your next opportunity',
     accentColor: '#203A33',
     accentSoft: 'rgba(32, 58, 51, 0.11)',
+    externalLink: {
+      label: 'Live Website',
+      href: 'https://shubhamrawal26.github.io/Our-Project/',
+    },
     ctaLabel: 'View case study',
     caseStudy: {
       lead: 'SkillSetu (SIH26044) is an AYUSH Skill & Opportunity Platform concept designed to assess Ayurveda students’ skills, identify competency gaps, connect learners with bridge courses, and match them with relevant jobs and internships.',
       stack: ['UI/UX Direction', 'User Research', 'Business Strategy', 'Pitching & Coordination'],
       privacyOrStatusNote:
-        'Team innovation concept (Code SIH26044) presented for Smart India Hackathon 2026 — not a commercial product.',
+        'Team innovation concept (Code SIH26044) presented for Smart India Hackathon 2026 — not presented as a commercial product.',
       sections: [
         {
           id: 'problem',

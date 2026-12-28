@@ -232,6 +232,11 @@ export const SITE = {
     footerPromptTouch: 'Tap for one more drop.',
     socials: [
       {
+        label: 'LinkedIn',
+        displayValue: 'linkedin.com/in/madhav-agrawal-100286430',
+        href: 'https://www.linkedin.com/in/madhav-agrawal-100286430',
+      },
+      {
         label: 'GitHub',
         displayValue: 'github.com/MadhavAgrawal264',
         href: 'https://github.com/MadhavAgrawal264',

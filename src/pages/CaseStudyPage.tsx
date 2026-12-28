@@ -157,6 +157,39 @@ export function CaseStudyPage() {
               className="aspect-[16/9] w-full shadow-sm"
             />
           </div>
+
+          {/* Multi-Concept Showcase Gallery (e.g., 3 Techfest Websites) */}
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="mt-12">
+              <div className="mb-6 flex items-center justify-between">
+                <span className="eyebrow">All Concepts Built ({project.gallery.length})</span>
+              </div>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {project.gallery.map((item) => (
+                  <article
+                    key={item.title}
+                    className="flex flex-col gap-3 rounded-2xl border p-4"
+                    style={{ borderColor: 'var(--line)' }}
+                  >
+                    <WaterRippleImage
+                      src={item.image}
+                      alt={item.alt}
+                      className="aspect-[16/9] w-full"
+                    />
+                    <h3
+                      className="text-sm font-medium uppercase tracking-[0.06em]"
+                      style={{ color: 'var(--ink)' }}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--text)' }}>
+                      {item.subtitle}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Editorial 2-Column Narrative Sections */}

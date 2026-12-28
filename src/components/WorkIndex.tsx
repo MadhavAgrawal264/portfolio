@@ -137,8 +137,8 @@ export function WorkIndex() {
                   </p>
                 </div>
 
-                {/* Thumbnail + View Case Study CTA */}
-                <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-4">
+                {/* Thumbnail + Live Link / View Case Study CTA */}
+                <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
                   <Link
                     to={target}
                     aria-label={`${project.title} preview`}
@@ -148,17 +148,32 @@ export function WorkIndex() {
                     <img
                       src={project.image}
                       alt={project.imageAlt}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                       loading="lazy"
                     />
                   </Link>
 
-                  <MagneticButton>
-                    <Link to={target} className="pill-btn shrink-0">
-                      <span>{project.ctaLabel}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </MagneticButton>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {project.externalLink && (
+                      <a
+                        href={project.externalLink.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} — ${project.externalLink.label}`}
+                        title={project.externalLink.label}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors hover:bg-[var(--ink)] hover:text-[var(--bg)]"
+                        style={{ borderColor: 'var(--line-strong)', color: 'var(--ink)' }}
+                      >
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                    <MagneticButton>
+                      <Link to={target} className="pill-btn shrink-0">
+                        <span>{project.ctaLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </MagneticButton>
+                  </div>
                 </div>
               </div>
             </li>
